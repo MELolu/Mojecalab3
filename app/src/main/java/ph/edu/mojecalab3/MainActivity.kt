@@ -75,7 +75,7 @@ fun Homepage(modifier: Modifier = Modifier) {
                 fontSize = 25.sp
             )
 
-            Spacer(modifier = Modifier.height(24.dp))
+            Spacer(modifier = Modifier.height(10.dp))
 
             // 👉 Image only inside the Box
             Box {
@@ -91,7 +91,7 @@ fun Homepage(modifier: Modifier = Modifier) {
             }
 
             // 👇 This text is now *below* the image
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(5.dp))
 
             Text(
                 text = "Experience Art",
@@ -115,7 +115,6 @@ fun Homepage(modifier: Modifier = Modifier) {
                 modifier = Modifier.padding(horizontal = 16.dp)
             )
 
-            Spacer(modifier = Modifier.height(32.dp))
 
             Button(
                 onClick = {

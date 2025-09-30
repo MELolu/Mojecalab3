@@ -1,5 +1,6 @@
 package ph.edu.mojecalab3
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -52,7 +53,7 @@ fun ExploreScreen(modifier: Modifier = Modifier) {
     Column(
         modifier = modifier
             .fillMaxSize()
-            .verticalScroll(rememberScrollState()) // enable scrolling
+            .verticalScroll(rememberScrollState())
             .background(Color.Black)
             .padding(top = 20.dp, start = 5.dp, end = 20.dp, bottom = 20.dp)
     ) {
@@ -73,8 +74,10 @@ fun ExploreScreen(modifier: Modifier = Modifier) {
 
         // Section Title and Tickets
         Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween
+            modifier = Modifier
+                .fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
                 text = "Upcoming Event",
@@ -83,13 +86,26 @@ fun ExploreScreen(modifier: Modifier = Modifier) {
                 fontWeight = FontWeight.SemiBold,
                 fontFamily = playfairDisplay,
             )
+
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    text = "Tickets",
-                    color = Color.White,
-                    fontSize = 16.sp,
-                    fontFamily = playfairDisplay,
-                )
+                Button(
+                    onClick = {
+                        val intent = Intent(context, TicketingActivity::class.java)
+                        context.startActivity(intent)
+                    },
+                    colors = ButtonDefaults.buttonColors(containerColor = Color.Yellow),
+                    shape = RoundedCornerShape(6.dp)
+                ) {
+                    Text(
+                        "Tickets",
+                        color = Color.Black,
+                        fontFamily = playfairDisplay,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+
+                Spacer(modifier = Modifier.width(4.dp))
+
                 Icon(
                     imageVector = Icons.Default.ArrowForward,
                     contentDescription = "Arrow",
@@ -112,7 +128,7 @@ fun ExploreScreen(modifier: Modifier = Modifier) {
                     contentScale = ContentScale.Crop,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(700.dp) // reduced for 6-inch screen
+                        .heightIn(max = 400.dp) // Adjusted for better screen fit
                 )
 
                 Row(
@@ -124,9 +140,6 @@ fun ExploreScreen(modifier: Modifier = Modifier) {
                     Column(
                         horizontalAlignment = Alignment.CenterHorizontally,
                         modifier = Modifier.width(80.dp)
-
-
-
                     ) {
                         Text(
                             text = "10",
@@ -134,7 +147,6 @@ fun ExploreScreen(modifier: Modifier = Modifier) {
                             fontSize = 45.sp,
                             fontWeight = FontWeight.Bold,
                             fontFamily = optima,
-
                         )
                         Text(
                             text = "OCT",
@@ -179,7 +191,9 @@ fun ExploreScreen(modifier: Modifier = Modifier) {
                     modifier = Modifier
                         .fillMaxWidth()
                         .background(Color(0xFFFFD700))
-                        .clickable { /* TODO: Handle gallery visit */ }
+                        .clickable {
+                            // TODO: Handle gallery visit action
+                        }
                         .padding(vertical = 15.dp),
                     contentAlignment = Alignment.Center
                 ) {
