@@ -234,7 +234,7 @@ fun Ticketing() {
                     Text(
                         text = "FREE",
                         fontFamily = optimma,
-                        fontSize = 18.sp,
+                        fontSize = 20.sp,
                         fontWeight = FontWeight.Bold,
                         color = Color(0xFFFFD700)
                     )
