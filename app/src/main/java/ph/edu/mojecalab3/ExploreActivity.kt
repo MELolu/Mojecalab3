@@ -24,6 +24,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
@@ -62,7 +64,7 @@ fun ExploreScreen(modifier: Modifier = Modifier) {
             text = "Explore",
             color = Color(0xFFFFD700),
             fontSize = 42.sp,
-            fontWeight = FontWeight.Bold,
+            fontWeight = FontWeight.Normal,
             fontFamily = playfairDisplay,
         )
 
@@ -83,8 +85,8 @@ fun ExploreScreen(modifier: Modifier = Modifier) {
                 text = "Upcoming Event",
                 color = Color.White,
                 fontSize = 22.sp,
-                fontWeight = FontWeight.SemiBold,
-                fontFamily = playfairDisplay,
+                fontWeight = FontWeight.Normal,
+                fontFamily = optima,
             )
 
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -93,13 +95,14 @@ fun ExploreScreen(modifier: Modifier = Modifier) {
                         val intent = Intent(context, TicketingActivity::class.java)
                         context.startActivity(intent)
                     },
-                    colors = ButtonDefaults.buttonColors(containerColor = Color.Yellow),
+                    colors = ButtonDefaults.buttonColors(containerColor = Color.Black),
                     shape = RoundedCornerShape(6.dp)
                 ) {
                     Text(
                         "Tickets",
-                        color = Color.Black,
-                        fontFamily = playfairDisplay,
+                        color = Color.White,
+                        fontFamily = optima,
+                        fontSize = 20.sp,
                         fontWeight = FontWeight.Bold
                     )
                 }
@@ -144,14 +147,14 @@ fun ExploreScreen(modifier: Modifier = Modifier) {
                         Text(
                             text = "10",
                             color = Color.White,
-                            fontSize = 45.sp,
+                            fontSize = 25.sp,
                             fontWeight = FontWeight.Bold,
                             fontFamily = optima,
                         )
                         Text(
                             text = "OCT",
                             color = Color.White,
-                            fontSize = 40.sp,
+                            fontSize = 35.sp,
                             fontFamily = optima
                         )
                     }
@@ -163,13 +166,13 @@ fun ExploreScreen(modifier: Modifier = Modifier) {
                             text = "Renaissance Exhibition",
                             color = Color.White,
                             fontWeight = FontWeight.Bold,
-                            fontSize = 25.sp,
-                            fontFamily = playfairDisplay,
+                            fontSize = 22.sp,
+                            fontFamily = optima,
                         )
                         Text(
                             text = "9:00 AM - 6:00 PM",
                             color = Color.White,
-                            fontSize = 22.sp
+                            fontSize = 18.sp
                         )
                         Text(
                             text = buildAnnotatedString {
@@ -177,7 +180,7 @@ fun ExploreScreen(modifier: Modifier = Modifier) {
                                     append("Indulge in the rich tapestry\nof Renaissance art")
                                 }
                             },
-                            fontSize = 25.sp
+                            fontSize = 20.sp
                         )
                         Text(
                             text = "+33 (0)1 23 45 67 89",

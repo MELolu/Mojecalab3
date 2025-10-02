@@ -28,7 +28,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import ph.edu.mojecalab3.ui.theme.MojecaLab3Theme
 
 // ✅ Custom fonts
-val playfairDisplay = FontFamily(Font(R.font.playfairdisplayregular, weight = FontWeight.Normal))
+val playfairdiplayregular = FontFamily(Font(R.font.playfairdisplayregular, weight = FontWeight.Normal))
 val optima = FontFamily(Font(R.font.optima, weight = FontWeight.Normal)) // Make sure optima.ttf is in res/font/
 
 class MainActivity : ComponentActivity() {
@@ -53,7 +53,7 @@ fun Homepage(modifier: Modifier = Modifier) {
         modifier = modifier
             .fillMaxSize()
             .background(Color.Black)
-            .padding(top = 50.dp) // Approx. 1.25 inches top padding
+            .padding(top = 20.dp) // Approx. 1.25 inches top padding
     ) {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally
@@ -75,7 +75,7 @@ fun Homepage(modifier: Modifier = Modifier) {
                 fontSize = 25.sp
             )
 
-            Spacer(modifier = Modifier.height(10.dp))
+
 
             // 👉 Image only inside the Box
             Box {
@@ -85,13 +85,13 @@ fun Homepage(modifier: Modifier = Modifier) {
                     contentScale = ContentScale.Crop,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(600.dp)
+                        .height(450.dp)
                         .clip(RoundedCornerShape(8.dp))
                 )
             }
 
             // 👇 This text is now *below* the image
-            Spacer(modifier = Modifier.height(5.dp))
+
 
             Text(
                 text = "Experience Art",
@@ -102,7 +102,7 @@ fun Homepage(modifier: Modifier = Modifier) {
                 textAlign = TextAlign.Center
             )
 
-            Spacer(modifier = Modifier.height(24.dp))
+
 
             Text(
                 text = "We are thrilled to invite you to join us for\n" +
@@ -112,10 +112,10 @@ fun Homepage(modifier: Modifier = Modifier) {
                 fontSize = 22.sp,
                 color = Color.LightGray,
                 textAlign = TextAlign.Center,
-                modifier = Modifier.padding(horizontal = 16.dp)
+                modifier = Modifier.padding(horizontal = 20.dp)
             )
 
-
+            Spacer(modifier = Modifier.height(10.dp))
             Button(
                 onClick = {
                     val intent = Intent(context, ExploreActivity::class.java)
@@ -124,8 +124,8 @@ fun Homepage(modifier: Modifier = Modifier) {
                 colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFFFD700)),
                 shape = RoundedCornerShape(50),
                 modifier = Modifier
-                    .height(50.dp)
-                    .width(180.dp)
+                    .height(60.dp)
+                    .width(200.dp)
             ) {
                 Text(
                     text = "Explore Now",
