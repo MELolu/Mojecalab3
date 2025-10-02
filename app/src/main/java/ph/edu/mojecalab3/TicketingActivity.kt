@@ -294,7 +294,7 @@ fun Ticketing() {
             ) {
                 Text(
                     text = "Checkout",
-                    fontSize = 20.sp,
+                    fontSize = 18.sp,
                     fontFamily = playfairDisplay,
                     color = Color(0xFFd29f1b)
                 )
