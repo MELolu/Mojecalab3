@@ -195,7 +195,8 @@ fun ExploreScreen(modifier: Modifier = Modifier) {
                         .fillMaxWidth()
                         .background(Color(0xFFFFD700))
                         .clickable {
-                            // TODO: Handle gallery visit action
+                            val intent = Intent(context, ArtistsActivity::class.java)
+                            context.startActivity(intent)
                         }
                         .padding(vertical = 15.dp),
                     contentAlignment = Alignment.Center
@@ -208,6 +209,7 @@ fun ExploreScreen(modifier: Modifier = Modifier) {
                         fontFamily = playfairDisplay,
                     )
                 }
+
             }
         }
 

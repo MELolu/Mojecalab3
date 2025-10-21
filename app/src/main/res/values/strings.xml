@@ -2,4 +2,6 @@
     <string name="app_name">MojecaLab3</string>
     <string name="title_activity_explore">ExploreActivity</string>
     <string name="title_activity_ticketing">TicketingActivity</string>
+    <string name="title_activity_artists">ArtistsActivity</string>
+    <string name="title_activity_exhibit_page">ExhibitPage</string>
 </resources>
