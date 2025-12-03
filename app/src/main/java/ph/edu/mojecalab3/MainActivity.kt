@@ -28,11 +28,10 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.delay
-import ph.edu.mojecalab3.ui.theme.MojecaLab3Theme
 
 // Fonts
-val playfairdisplay = FontFamily(Font(R.font.playfairdisplayregular, weight = FontWeight.Normal))
-val optima = FontFamily(Font(R.font.optima, weight = FontWeight.Normal))
+val playfairdisplay = FontFamily(Font(R.font.playfairdisplayregular))
+val optima = FontFamily(Font(R.font.optima))
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -40,66 +39,70 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
 
         setContent {
-            MojecaLab3Theme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Homepage(modifier = Modifier.padding(innerPadding))
-                }
+            Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+                Homepage(modifier = Modifier.padding(innerPadding))
             }
         }
     }
 }
-
 @Composable
 fun Homepage(modifier: Modifier = Modifier) {
     val context = LocalContext.current
 
-    // Animation states for the museum image
-    val imageOffsetY = remember { Animatable(-600f) }
-    val imageAlpha = remember { Animatable(0f) }
+    // ---------------- ANIMATION STATES ----------------
+    val imageReveal = remember { Animatable(0f) }
 
-    // Title & intro animation flags
-    var showTitle by remember { mutableStateOf(false) }
-    var showIntro by remember { mutableStateOf(false) }
-
-    // Typing animation strings
-    val fullTitle = "Experience Art"
-    val fullIntro = "We are thrilled to invite you to join us for\nan extraordinary event that will immerse\nyou in the world of art."
     var animatedTitle by remember { mutableStateOf("") }
     var animatedIntro by remember { mutableStateOf("") }
 
-    // Sequence animations
-    LaunchedEffect(Unit) {
-        // Animate museum image (top → bottom)
-        imageOffsetY.animateTo(targetValue = 0f, animationSpec = tween(durationMillis = 1000))
-        imageAlpha.animateTo(targetValue = 1f, animationSpec = tween(durationMillis = 1000))
+    val fullTitle = "Experience Art"
+    val fullIntro =
+        "We are thrilled to invite you to join us for\nan extraordinary event that will immerse\nyou in the world of art."
 
-        // Animate title typing
-        showTitle = true
-        for (i in fullTitle.indices) {
-            animatedTitle += fullTitle[i]
+    // ---------------- SEQUENCE ----------------
+    LaunchedEffect(Unit) {
+
+        // ✅ 1. IMAGE REVEAL (TOP → BOTTOM)
+        imageReveal.animateTo(
+            targetValue = 1f,
+            animationSpec = tween(1200)
+        )
+
+        delay(300)
+
+        // ✅ 2. TITLE TYPING
+        animatedTitle = ""
+        for (char in fullTitle) {
+            animatedTitle += char
             delay(70)
         }
 
-        // Animate intro typing
-        showIntro = true
-        for (i in fullIntro.indices) {
-            animatedIntro += fullIntro[i]
+        delay(300)
+
+        // ✅ 3. INTRO TYPING
+        animatedIntro = ""
+        for (char in fullIntro) {
+            animatedIntro += char
             delay(25)
         }
     }
 
+    // ---------------- UI ----------------
     Box(
         modifier = modifier
             .fillMaxSize()
             .background(Color.Black)
             .padding(top = 20.dp)
     ) {
-        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+
             // Logo
-            Icon(
+            Image(
                 painter = painterResource(id = R.drawable.logo),
-                contentDescription = "Logo",
-                tint = Color(0xFFFFD700),
+                contentDescription = null,
                 modifier = Modifier.size(90.dp)
             )
 
@@ -112,66 +115,73 @@ fun Homepage(modifier: Modifier = Modifier) {
 
             Spacer(modifier = Modifier.height(10.dp))
 
-            // Museum image with top-down animation
-            Image(
-                painter = painterResource(id = R.drawable.louvre),
-                contentDescription = "Louvre",
-                contentScale = ContentScale.Crop,
+            // ✅ TRUE TOP → BOTTOM IMAGE REVEAL
+            Box(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(450.dp)
-                    .clip(RoundedCornerShape(8.dp))
-                    .graphicsLayer {
-                        translationY = imageOffsetY.value
-                        alpha = imageAlpha.value
-                    }
+                    .clip(RoundedCornerShape(10.dp))
+            ) {
+                Image(
+                    painter = painterResource(id = R.drawable.louvre),
+                    contentDescription = null,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .fillMaxHeight(imageReveal.value) // ✅ REVEAL EFFECT
+                        .align(Alignment.TopCenter)
+                )
+            }
+
+            Spacer(modifier = Modifier.height(14.dp))
+
+            // ✅ TITLE TYPING
+            Text(
+                text = animatedTitle,
+                fontFamily = playfairdisplay,
+                fontSize = 35.sp,
+                fontWeight = FontWeight.Bold,
+                color = Color.White,
+                textAlign = TextAlign.Center
             )
 
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(10.dp))
 
-            // Title typing animation
-            if (showTitle) {
-                Text(
-                    text = animatedTitle,
-                    fontFamily = playfairdisplay,
-                    fontSize = 35.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = Color.White,
-                    textAlign = TextAlign.Center
-                )
-            }
+            // ✅ INTRO TYPING
+            Text(
+                text = animatedIntro,
+                fontFamily = optima,
+                fontSize = 20.sp,
+                color = Color.LightGray,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.padding(horizontal = 20.dp)
+            )
 
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(18.dp))
 
-            // Intro typing animation
-            if (showIntro) {
-                Text(
-                    text = animatedIntro,
-                    fontFamily = optima,
-                    fontSize = 22.sp,
-                    color = Color.LightGray,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier.padding(horizontal = 20.dp)
-                )
-            }
-
-            Spacer(modifier = Modifier.height(15.dp))
-
-            // Explore button
-            Button(
-                onClick = { context.startActivity(Intent(context, ExploreActivity::class.java)) },
-                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFFFD700)),
-                shape = RoundedCornerShape(50),
-                modifier = Modifier
-                    .height(60.dp)
-                    .width(200.dp)
-            ) {
-                Text(
-                    text = "Explore Now",
-                    color = Color.Black,
-                    fontFamily = optima,
-                    fontSize = 22.sp
-                )
+            // ✅ BUTTON APPEARS AFTER INTRO
+            if (animatedIntro.isNotEmpty()) {
+                Button(
+                    onClick = {
+                        context.startActivity(
+                            Intent(context, ExploreActivity::class.java)
+                        )
+                    },
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = Color(0xFFFFD700)
+                    ),
+                    shape = RoundedCornerShape(50),
+                    modifier = Modifier
+                        .height(60.dp)
+                        .width(200.dp)
+                ) {
+                    Text(
+                        text = "Explore Now",
+                        color = Color.Black,
+                        fontFamily = optima,
+                        fontSize = 22.sp
+                    )
+                }
             }
         }
     }

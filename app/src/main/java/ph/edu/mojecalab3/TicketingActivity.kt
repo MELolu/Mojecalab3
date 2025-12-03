@@ -10,9 +10,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -25,20 +23,23 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import ph.edu.mojecalab3.ui.theme.MojecaLab3Theme
 import java.time.Duration
 import java.time.Instant
 
+// Fonts
 val playfairDisplay = FontFamily(Font(R.font.playfairdisplayregular))
 val optimma = FontFamily(Font(R.font.optima))
 
+@OptIn(ExperimentalMaterial3Api::class)
 class TicketingActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            MojecaLab3Theme {
-                Ticketing()
+            MaterialTheme { // Use your custom MojecaLab3Theme if available
+                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+                    TicketingScreen(modifier = Modifier.padding(innerPadding))
+                }
             }
         }
     }
@@ -46,7 +47,7 @@ class TicketingActivity : ComponentActivity() {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun Ticketing() {
+fun TicketingScreen(modifier: Modifier = Modifier) {
     val scrollState = rememberScrollState()
     val ticketCount = remember { mutableStateOf(1) }
     val freeTicketCount = remember { mutableStateOf(1) }
@@ -57,14 +58,13 @@ fun Ticketing() {
         initialSelectedDateMillis = Instant.now().toEpochMilli(),
         selectableDates = object : SelectableDates {
             override fun isSelectableDate(utcTimeMillis: Long): Boolean {
-                return utcTimeMillis >= Instant.now()
-                    .plus(Duration.ofDays(1)).toEpochMilli()
+                return utcTimeMillis >= Instant.now().plus(Duration.ofDays(1)).toEpochMilli()
             }
         }
     )
 
     Column(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxSize()
             .background(Color.Black)
     ) {
@@ -74,7 +74,7 @@ fun Ticketing() {
                 .verticalScroll(scrollState)
                 .padding(bottom = 16.dp)
         ) {
-            // Header
+            // Header Image
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -96,7 +96,7 @@ fun Ticketing() {
                     fontSize = 31.sp,
                     fontFamily = playfairDisplay,
                     textAlign = TextAlign.Center,
-                    color = Color.White,
+                    color = Color.White
                 )
             }
 
@@ -113,13 +113,7 @@ fun Ticketing() {
                     .fillMaxWidth()
                     .padding(horizontal = 8.dp)
             )
-
-            Divider(
-                color = Color.Gray,
-                thickness = 1.dp,
-                modifier = Modifier
-                    .padding(vertical = 4.dp, horizontal = 6.dp)
-            )
+            Divider(color = Color.Gray, thickness = 1.dp, modifier = Modifier.padding(vertical = 4.dp, horizontal = 6.dp))
 
             DatePicker(
                 state = datePickerState,
@@ -141,20 +135,12 @@ fun Ticketing() {
                     .fillMaxWidth()
                     .padding(horizontal = 8.dp)
             )
+            Divider(color = Color.Gray, thickness = 1.dp, modifier = Modifier.padding(vertical = 4.dp, horizontal = 6.dp))
 
-            Divider(
-                color = Color.Gray,
-                thickness = 1.dp,
-                modifier = Modifier
-                    .padding(vertical = 4.dp, horizontal = 6.dp)
-            )
-
-            // General Admission Section
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 8.dp)
-            ) {
+            // General Admission
+            Column(modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 8.dp)) {
                 Text(
                     text = "General Admission",
                     fontFamily = optimma,
@@ -162,9 +148,7 @@ fun Ticketing() {
                     fontWeight = FontWeight.Bold,
                     color = Color.White
                 )
-
                 Spacer(modifier = Modifier.height(6.dp))
-
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -179,43 +163,28 @@ fun Ticketing() {
                     )
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Button(
-                            onClick = {
-                                if (ticketCount.value > 1) ticketCount.value--
-                            },
+                            onClick = { if (ticketCount.value > 1) ticketCount.value-- },
                             colors = ButtonDefaults.buttonColors(containerColor = Color.Gray),
                             contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp)
-                        ) {
-                            Text(text = "-", color = Color.White, fontSize = 20.sp)
-                        }
+                        ) { Text("-", color = Color.White, fontSize = 20.sp) }
                         Spacer(modifier = Modifier.width(8.dp))
-                        Text(
-                            text = "${ticketCount.value}",
-                            fontSize = 20.sp,
-                            color = Color.White,
-                            modifier = Modifier.padding(horizontal = 4.dp)
-                        )
+                        Text("${ticketCount.value}", fontSize = 20.sp, color = Color.White)
                         Spacer(modifier = Modifier.width(8.dp))
                         Button(
-                            onClick = {
-                                ticketCount.value++
-                            },
+                            onClick = { ticketCount.value++ },
                             colors = ButtonDefaults.buttonColors(containerColor = Color.Gray),
                             contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp)
-                        ) {
-                            Text(text = "+", color = Color.White, fontSize = 20.sp)
-                        }
+                        ) { Text("+", color = Color.White, fontSize = 20.sp) }
                     }
                 }
             }
 
             Spacer(modifier = Modifier.height(12.dp))
 
-            // Free Tickets Section (FREE below description)
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 8.dp)
-            ) {
+            // Free Tickets
+            Column(modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 8.dp)) {
                 Text(
                     text = "Under 18s, Under 26s\nresidents of the EEA,\nMuseum members,\nProfessionals",
                     fontFamily = optimma,
@@ -223,48 +192,27 @@ fun Ticketing() {
                     fontWeight = FontWeight.Bold,
                     color = Color.White
                 )
-
                 Spacer(modifier = Modifier.height(6.dp))
-
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text(
-                        text = "FREE",
-                        fontFamily = optimma,
-                        fontSize = 20.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = Color(0xFFFFD700)
-                    )
+                    Text("FREE", fontFamily = optimma, fontSize = 20.sp, fontWeight = FontWeight.Bold, color = Color(0xFFFFD700))
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Button(
-                            onClick = {
-                                if (freeTicketCount.value > 1) freeTicketCount.value--
-                            },
+                            onClick = { if (freeTicketCount.value > 1) freeTicketCount.value-- },
                             colors = ButtonDefaults.buttonColors(containerColor = Color.Gray),
                             contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp)
-                        ) {
-                            Text(text = "-", color = Color.White, fontSize = 20.sp)
-                        }
+                        ) { Text("-", color = Color.White, fontSize = 20.sp) }
                         Spacer(modifier = Modifier.width(8.dp))
-                        Text(
-                            text = "${freeTicketCount.value}",
-                            fontSize = 20.sp,
-                            color = Color.White,
-                            modifier = Modifier.padding(horizontal = 4.dp)
-                        )
+                        Text("${freeTicketCount.value}", fontSize = 20.sp, color = Color.White)
                         Spacer(modifier = Modifier.width(8.dp))
                         Button(
-                            onClick = {
-                                freeTicketCount.value++
-                            },
+                            onClick = { freeTicketCount.value++ },
                             colors = ButtonDefaults.buttonColors(containerColor = Color.Gray),
                             contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp)
-                        ) {
-                            Text(text = "+", color = Color.White, fontSize = 20.sp)
-                        }
+                        ) { Text("+", color = Color.White, fontSize = 20.sp) }
                     }
                 }
             }
@@ -272,7 +220,7 @@ fun Ticketing() {
             Spacer(modifier = Modifier.height(20.dp))
         }
 
-        // Bottom Total and Checkout
+        // Bottom Total & Checkout
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -306,7 +254,7 @@ fun Ticketing() {
 @Preview(showBackground = true)
 @Composable
 fun TicketingPreview() {
-    MojecaLab3Theme {
-        Ticketing()
+    MaterialTheme { // Replace with MojecaLab3Theme if available
+        TicketingScreen()
     }
 }

@@ -24,13 +24,10 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.font.Font
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import ph.edu.mojecalab3.ui.theme.MojecaLab3Theme
 import ph.edu.mojecalab3.playfairDisplay
 import ph.edu.mojecalab3.optima
 
@@ -39,11 +36,8 @@ class ExploreActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            MojecaLab3Theme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    ExploreScreen(modifier = Modifier.padding(innerPadding))
-                }
-            }
+            // ✅ Directly call your composable without using the theme class incorrectly
+            ExploreScreen()
         }
     }
 }
@@ -59,13 +53,13 @@ fun ExploreScreen(modifier: Modifier = Modifier) {
             .background(Color.Black)
             .padding(top = 20.dp, start = 5.dp, end = 20.dp, bottom = 20.dp)
     ) {
-        // Title
+        // Main Title
         Text(
             text = "Explore",
             color = Color(0xFFFFD700),
             fontSize = 42.sp,
             fontWeight = FontWeight.Normal,
-            fontFamily = playfairDisplay,
+            fontFamily = playfairDisplay
         )
 
         Divider(
@@ -74,10 +68,9 @@ fun ExploreScreen(modifier: Modifier = Modifier) {
             modifier = Modifier.padding(vertical = 6.dp)
         )
 
-        // Section Title and Tickets
+        // Upcoming Event Header
         Row(
-            modifier = Modifier
-                .fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -86,7 +79,7 @@ fun ExploreScreen(modifier: Modifier = Modifier) {
                 color = Color.White,
                 fontSize = 22.sp,
                 fontWeight = FontWeight.Normal,
-                fontFamily = optima,
+                fontFamily = optima
             )
 
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -131,7 +124,7 @@ fun ExploreScreen(modifier: Modifier = Modifier) {
                     contentScale = ContentScale.Crop,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .heightIn(max = 400.dp) // Adjusted for better screen fit
+                        .heightIn(max = 400.dp)
                 )
 
                 Row(
@@ -149,7 +142,7 @@ fun ExploreScreen(modifier: Modifier = Modifier) {
                             color = Color.White,
                             fontSize = 25.sp,
                             fontWeight = FontWeight.Bold,
-                            fontFamily = optima,
+                            fontFamily = optima
                         )
                         Text(
                             text = "OCT",
@@ -167,7 +160,7 @@ fun ExploreScreen(modifier: Modifier = Modifier) {
                             color = Color.White,
                             fontWeight = FontWeight.Bold,
                             fontSize = 22.sp,
-                            fontFamily = optima,
+                            fontFamily = optima
                         )
                         Text(
                             text = "9:00 AM - 6:00 PM",
@@ -206,10 +199,9 @@ fun ExploreScreen(modifier: Modifier = Modifier) {
                         color = Color.Black,
                         fontWeight = FontWeight.Medium,
                         fontSize = 22.sp,
-                        fontFamily = playfairDisplay,
+                        fontFamily = playfairDisplay
                     )
                 }
-
             }
         }
 
